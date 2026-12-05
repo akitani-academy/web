@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 // import Layout from "components/layout";
 import Header from "components/header";
 import Footer from "components/footer";
@@ -933,12 +934,12 @@ Page.getLayout = function getLayout(page) {
 export async function getStaticProps() {
     let wpDATA = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/pages?slug=recruit",
-    ).then((res) => res.json());
+    ).then(wpJson);
     wpDATA = wpDATA[0];
 
     let faq = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/faq?per_page=100&",
-    ).then((res) => res.json());
+    ).then(wpJson);
     faq = faq.reverse();
 
     return {

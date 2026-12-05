@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 const _V = require("components/_V");
 
 import Image from "next/image";
@@ -76,7 +77,7 @@ Page.getLayout = function getLayout(page) {
 export async function getStaticProps() {
     let faq = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/teacher?per_page=100",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     faq = faq.sort((a, b) => a.infoCount - b.infoCount).reverse();
 

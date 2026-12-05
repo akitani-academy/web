@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import classNames from "classnames";
 
 import Layout from "components/layout";
@@ -72,7 +73,7 @@ Page.getLayout = function getLayout(page) {
 export async function getStaticProps() {
     var paragraph = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/pages/8291",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     // console.log(paragraph)
     return {
@@ -92,7 +93,7 @@ async function getPost(catID) {
     var data = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/posts?per_page=100&categories=" +
             catID,
-    ).then((res) => res.json());
+    ).then(wpJson);
     data = data.map((e, i) => [e.listTitle, "/method/" + e.slug]).reverse();
     return data;
 }

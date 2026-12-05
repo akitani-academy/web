@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import Layout from "components/layout";
 import Head from "components/head";
 import List from "components/widget/LinkList";
@@ -57,7 +58,7 @@ Page.getLayout = function getLayout(page) {
 export async function getStaticProps() {
     let data = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/categories",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     return {
         props: {

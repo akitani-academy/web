@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import { useRouter } from "next/router";
 
 import { loadDefaultJapaneseParser } from "budoux";
@@ -56,11 +57,11 @@ export async function getStaticPaths() {
 
     const res = await fetch(rest_url);
     const totalpages = await res.headers.get("x-wp-totalpages");
-    var posts = await res.json();
+    var posts = await wpJson(res);
 
     for (let i = 1; i <= totalpages; i++) {
         let resData = await fetch(rest_url + "&page=" + i);
-        let postsData = await resData.json();
+        let postsData = await wpJson(resData);
         posts = posts.concat(postsData);
     }
 
@@ -76,7 +77,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
     const post = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/results/" + params.id,
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     return { props: { post } };
 }

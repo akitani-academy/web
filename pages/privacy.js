@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import Head from "components/head";
 
 import { loadDefaultJapaneseParser } from "budoux";
@@ -44,7 +45,7 @@ Page.getLayout = function getLayout(page) {
 export async function getStaticProps() {
 	let wpDATA = await fetch(
 		"https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/pages?slug=privacy"
-	).then((res) => res.json());
+	).then(wpJson);
 	wpDATA = wpDATA[0];
 
 	return {

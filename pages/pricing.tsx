@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import { loadDefaultJapaneseParser } from "budoux";
 const parser = loadDefaultJapaneseParser();
 
@@ -34,12 +35,12 @@ Page.getLayout = function getLayout(page) {
 export async function getStaticProps() {
     let wpDATA = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/pages?slug=pricing"
-    ).then((res) => res.json());
+    ).then(wpJson);
     wpDATA = wpDATA[0];
 
     let experiencesData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/categories"
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     return {
         props: {

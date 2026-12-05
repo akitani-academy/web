@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 const _V = require("components/_V.js");
 import { useRouter } from 'next/router';
 import Link from "next/link";
@@ -164,7 +165,7 @@ export async function getStaticPaths() {
     const res = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/course?per_page=100"
     );
-    const posts = await res.json();
+    const posts = await wpJson(res);
 
     const paths = posts.map((post) => ({
         params: { slug: post.slug },
@@ -177,15 +178,15 @@ export async function getStaticProps({ params }) {
     const post = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/course?slug=" +
         params.slug
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     let experiencesData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/categories"
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     const description = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/pages?slug=course_and_classtype"
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     return {
         props: {

@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import Head from "components/head";
 
 import Layout from "components/layout";
@@ -41,7 +42,7 @@ Page.getLayout = function getLayout(page) {
 export async function getStaticProps() {
 	let faq = await fetch(
 		"https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/faq?per_page=100&"
-	).then((res) => res.json());
+	).then(wpJson);
 	faq = faq.reverse();
 
 	return {

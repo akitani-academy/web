@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 /* eslint-disable react/no-unknown-property */
 // const _V = require("components/_V");
 
@@ -298,20 +299,20 @@ Page.getLayout = function getLayout(children) {
 export async function getStaticProps() {
     const courseData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/course?per_page=100",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     let top = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/pages/7284",
-    ).then((res) => res.json());
+    ).then(wpJson);
     top.feature = Object.values(top.feature);
 
     let experiencesData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/categories",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     let newsArchiveData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/news-archive",
-    ).then((res) => res.json());
+    ).then(wpJson);
     newsArchiveData = newsArchiveData.filter(
         (item) => item.top_display === "show",
     );

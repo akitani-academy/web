@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import { useState } from "react";
 import {
     accordionData01,
@@ -2761,7 +2762,7 @@ Page.getLayout = function getLayout(children) {
 export async function getStaticProps() {
     let experiencesData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/categories",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     let page_ids = "&include[]=7948";
     page_ids += "&include[]=8472";
@@ -2775,11 +2776,11 @@ export async function getStaticProps() {
     let experiencesPostData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/results?categories=29" +
             page_ids,
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     let teacherList = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/teacher?per_page=100",
-    ).then((res) => res.json());
+    ).then(wpJson);
     teacherList = teacherList
         .sort((a, b) => {
             // ID順に並べ替え
