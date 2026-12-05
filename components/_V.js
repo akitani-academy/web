@@ -54,7 +54,7 @@ module.exports.menu = [
             ["大学受験", "/course/college"],
             ["高校生", "/course/senior-high"],
             ["中学生", "/course/junior-high"],
-            ["新中学1年生", "/course/new-first-year-junior-high-school"],
+            ["新中学1年生", "/lp-new-junior-high-school"],
             ["小学生", "/course/elementary"],
             ["英検合格", "/course/eikenn-pass"],
             ["TOEFL", "/course/toefl"],

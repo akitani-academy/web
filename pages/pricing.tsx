@@ -16,7 +16,7 @@ export default function Page({ wpDATA, experiencesData }) {
                 description={wpDATA.summary.replace(/<("[^"]*"|'[^']*'|[^'">])*>/g, '')}
                 breadcrumb={[
                     ["トップページ", ""],
-                    [wpDATA.subTitle, "/news"]
+                    [wpDATA.subTitle, "/pricing"]
                 ]}
             />
             <article className={css_global.card}>
