@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { useRouter } from "next/router";
+import { mutate } from "swr";
 import "the-new-css-reset/css/reset.css";
 // import "../styles/globals.scss";
 
@@ -7,6 +9,17 @@ import Script from "next/script";
 export default function MyApp({ Component, pageProps }) {
     const getLayout = Component.getLayout || ((page) => page);
     const router = useRouter();
+
+    // ページを移動するときは、ハンバーガーメニュー（ヘッダー・ナビ共通の "state"）を必ず閉じる。
+    // 開いたまま別のページ（例：メニューから LP）に移動すると、移動先でメニューが開いて表示されるため。
+    useEffect(() => {
+        const closeMenu = () => {
+            window.count = false;
+            mutate("state");
+        };
+        router.events.on("routeChangeStart", closeMenu);
+        return () => router.events.off("routeChangeStart", closeMenu);
+    }, [router.events]);
 
     require("../styles/globals.scss");
 

@@ -23,6 +23,8 @@ function Page() {
 
   const { data, mutate } = navSate();
   const handleInc = () => mutate(!data);
+  // メニュー内のリンクを押したときは閉じる（反転させると、PC の常時表示のサイドメニューでは「開」になってしまう）
+  const handleClose = () => mutate(false);
 
   return (
     <>
@@ -58,7 +60,7 @@ function Page() {
                       <Link legacyBehavior href={`${e2[1]}`}>
                         <a
                           dangerouslySetInnerHTML={{ __html: e2[0] }}
-                          onClick={handleInc}
+                          onClick={handleClose}
                         ></a>
                       </Link>
                     </li>
