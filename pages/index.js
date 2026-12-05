@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 /* eslint-disable react/no-unknown-property */
 // const _V = require("components/_V");
 
@@ -22,6 +23,7 @@ import ContactButton from "components/ContactButton/ContactButton";
 import css_index from "styles/index.module.scss";
 
 import Logo from "/public/curriculum.svg";
+import { EIKEN1_TOTAL } from "lib/siteInfo";
 
 export default function Page({
     top,
@@ -38,7 +40,7 @@ export default function Page({
     return (
         <>
             <Head
-                title="英語専門塾 秋谷光子アカデミィ - 英検1級187人合格の圧倒的な実績｜横浜,綱島,自由が丘,田園調布"
+                title={`英語専門塾 秋谷光子アカデミィ - 英検1級${EIKEN1_TOTAL}人合格の圧倒的な実績｜横浜,綱島,自由が丘,田園調布`}
                 url=""
                 description={top.cfs.description}
                 breadcrumb={[["トップページ", ""]]}
@@ -298,20 +300,20 @@ Page.getLayout = function getLayout(children) {
 export async function getStaticProps() {
     const courseData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/course?per_page=100",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     let top = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/pages/7284",
-    ).then((res) => res.json());
+    ).then(wpJson);
     top.feature = Object.values(top.feature);
 
     let experiencesData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/categories",
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     let newsArchiveData = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/news-archive",
-    ).then((res) => res.json());
+    ).then(wpJson);
     newsArchiveData = newsArchiveData.filter(
         (item) => item.top_display === "show",
     );

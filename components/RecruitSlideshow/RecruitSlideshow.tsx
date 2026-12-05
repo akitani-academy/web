@@ -1,6 +1,7 @@
 import Slideshow from "components/widget/RecruitSlideshow"
 
 import css from "./style.module.scss";
+import { EIKEN1_TOTAL, YEARS_SINCE_FOUNDING } from "lib/siteInfo";
 
 export default function RecruitSlideshow() {
     return (
@@ -57,9 +58,9 @@ export default function RecruitSlideshow() {
             <h2 className={css.messageH2}>
               英検1級
               <wbr />
-              累計<span className={css.people}>187</span>名合格
+              累計<span className={css.people}>{EIKEN1_TOTAL}</span>名合格
               <br />
-              開塾<span>36</span>年
+              開塾<span>{YEARS_SINCE_FOUNDING}</span>年
             </h2>
             <h3>確かな成果が生まれる環境で、<br className={css.tab} />あなたの指導力を発揮しませんか。</h3>
           </div>

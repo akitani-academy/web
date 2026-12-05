@@ -1,0 +1,50 @@
+.badge {
+	position: relative;
+	display: inline-block;
+	vertical-align: top;
+	line-height: 0;
+
+	picture {
+		display: block;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+	}
+}
+
+.overlay {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	overflow: visible;
+
+	text {
+		font-family: "Shippori Mincho", serif;
+		font-weight: 600;
+		fill: #333333;
+		text-anchor: middle;
+	}
+}
+
+.num {
+	letter-spacing: -0.12em;
+}
+
+// 画像の <source media="(max-width: 600px)"> と同じ条件で切り替える
+.pcOnly {
+	@media (max-width: 600px) {
+		display: none;
+	}
+}
+
+.spOnly {
+	display: none;
+
+	@media (max-width: 600px) {
+		display: block;
+	}
+}

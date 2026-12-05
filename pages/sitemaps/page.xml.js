@@ -18,6 +18,12 @@ export const getServerSideProps = async ({ res }) => {
 
 export default Sitemap;
 
+// WP の固定ページのスラッグと、サイト上の実際のURLが異なるもの
+const SLUG_TO_PATH = {
+    合格対策一覧: "method",
+    news: "news1",
+};
+
 function sitemapXML(posts) {
     let xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
 
@@ -26,7 +32,8 @@ function sitemapXML(posts) {
             if (post.slug == "index") {
                 post.slug = "";
             } else {
-                post.slug = `/${post.slug}`;
+                const slug = decodeURIComponent(post.slug);
+                post.slug = `/${SLUG_TO_PATH[slug] ?? post.slug}`;
             }
             xml += `
 			<url>

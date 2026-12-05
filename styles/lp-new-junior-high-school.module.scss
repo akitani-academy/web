@@ -724,7 +724,8 @@
             }
 
             .success {
-                picture {
+                // 英検1級バッジ（Eiken1Badge）も対象にするため picture ではなく直下の要素を指定
+                > * {
                     width: 221px;
 
                     &:first-child {
@@ -2364,7 +2365,8 @@
                         .flex {
                             align-items: center;
 
-                            picture {
+                            // 英検1級バッジ（Eiken1Badge）も対象にするため picture ではなく直下の要素を指定
+                            > * {
                                 &:first-child {
                                     margin-right: 13px;
                                 }

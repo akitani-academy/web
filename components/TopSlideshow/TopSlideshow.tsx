@@ -1,6 +1,7 @@
 import Slideshow from "components/widget/Slideshow"
 
 import css from "./style.module.scss";
+import { EIKEN1_TOTAL } from "lib/siteInfo";
 
 export default function Button() {
     return (
@@ -83,7 +84,7 @@ export default function Button() {
               <wbr />
               英検合格実績
               <br />
-              英検１級 合格累計188人
+              英検１級 合格累計{EIKEN1_TOTAL}人
             </h2>
             <h3>
               小学校で3級、
