@@ -26,6 +26,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { EIKEN1_TOTAL, YEARS_SINCE_FOUNDING } from "lib/siteInfo";
+import Eiken1Badge from "components/Eiken1Badge/Eiken1Badge";
 
 export default function Page({
     teacherList,
@@ -298,7 +300,7 @@ export default function Page({
     return (
         <>
             <Head
-                title="英語専門塾 秋谷光子アカデミィ - 英検1級188人合格の圧倒的な実績｜横浜,綱島,自由が丘,田園調布"
+                title={`英語専門塾 秋谷光子アカデミィ - 英検1級${EIKEN1_TOTAL}人合格の圧倒的な実績｜横浜,綱島,自由が丘,田園調布`}
                 url={`/lp`}
                 description="難関大学合格、内部進学、留学、全ての進路を可能にする英語力を育てます。"
                 breadcrumb={[["LP", "/lp"]]}
@@ -325,16 +327,7 @@ export default function Page({
                             </span>
                         </p>
                         <div className={css_index.success}>
-                            <picture>
-                                <source
-                                    srcSet="./img/top/sp/success_01.png"
-                                    media="(max-width: 600px)"
-                                />
-                                <img
-                                    src="./img/top/pc/success_01.png"
-                                    alt="英検1級合格 累計 188名"
-                                />
-                            </picture>
+                            <Eiken1Badge variant="success" />
                             <picture>
                                 <source
                                     srcSet="./img/top/sp/success_02.png"
@@ -1050,16 +1043,7 @@ export default function Page({
                                 <div
                                     className={`${css_index.center} ${css_index.flex}`}
                                 >
-                                    <picture>
-                                        <source
-                                            srcSet="./img/top/sp/success_01.png"
-                                            media="(max-width: 600px)"
-                                        />
-                                        <img
-                                            src="./img/top/pc/success_01.png"
-                                            alt="英検1級合格 累計 188名"
-                                        />
-                                    </picture>
+                                    <Eiken1Badge variant="success" />
                                     <picture>
                                         <source
                                             srcSet="./img/top/sp/success_02.png"
@@ -1212,7 +1196,7 @@ export default function Page({
                             圧倒的な英検合格実績
                         </h3>
                         <p>
-                            秋谷光子アカデミィは英語専門塾として開塾37年、英検1級合格累計188人、東大を始め早慶・上智大など第一志望校に9割以上合格しました。
+                            秋谷光子アカデミィは英語専門塾として開塾{YEARS_SINCE_FOUNDING}年、英検1級合格累計{EIKEN1_TOTAL}人、東大を始め早慶・上智大など第一志望校に9割以上合格しました。
                             <br className={css_index.sp} />
                             講師はグループ指導・個別指導ともに、
                             <b>
@@ -1448,20 +1432,11 @@ export default function Page({
                     >
                         <div className={`${css_index.box}`}>
                             <h3>
-                                英語専門塾として開塾36年
+                                英語専門塾として開塾{YEARS_SINCE_FOUNDING}年
                                 <br />
                                 あらゆる英語資格試験で圧倒的実績
                             </h3>
-                            <picture>
-                                <source
-                                    srcSet="/img/top/sp/section08_item01.png"
-                                    media="(max-width: 600px)"
-                                />
-                                <img
-                                    src="/img/top/pc/section08_item01.png"
-                                    alt="英検1級合格 累計188名 東大・早慶・上智大など第一志望校に9割以上合格"
-                                />
-                            </picture>
+                            <Eiken1Badge variant="achievement" />
                         </div>
                     </div>
                     <div
@@ -2133,7 +2108,7 @@ export default function Page({
                         className={`${css_index.section__inner} ${css_index.section_12__inner}`}
                     >
                         <h3>
-                            横浜綱島に開塾37年
+                            横浜綱島に開塾{YEARS_SINCE_FOUNDING}年
                             <br className={css_index.sp} />
                             最上級の学習環境を提供
                         </h3>

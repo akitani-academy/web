@@ -23,6 +23,7 @@ import ContactButton from "components/ContactButton/ContactButton";
 import css_index from "styles/index.module.scss";
 
 import Logo from "/public/curriculum.svg";
+import { EIKEN1_TOTAL } from "lib/siteInfo";
 
 export default function Page({
     top,
@@ -39,7 +40,7 @@ export default function Page({
     return (
         <>
             <Head
-                title="英語専門塾 秋谷光子アカデミィ - 英検1級187人合格の圧倒的な実績｜横浜,綱島,自由が丘,田園調布"
+                title={`英語専門塾 秋谷光子アカデミィ - 英検1級${EIKEN1_TOTAL}人合格の圧倒的な実績｜横浜,綱島,自由が丘,田園調布`}
                 url=""
                 description={top.cfs.description}
                 breadcrumb={[["トップページ", ""]]}

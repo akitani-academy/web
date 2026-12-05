@@ -11,6 +11,10 @@ const nextConfig = {
 		formats: ["image/avif", "image/webp"],
 	},
 	reactStrictMode: true,
+	env: {
+		// lib/siteInfo.js の開塾年数計算の基準日（サーバー・ブラウザで同じ値にするためビルド時に固定）
+		BUILD_TIME: new Date().toISOString(),
+	},
 	sassOptions: {
 		prependData: '@import "styles/_V.scss";',
 	},
