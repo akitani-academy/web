@@ -25,6 +25,18 @@ import css_index from "styles/index.module.scss";
 import Logo from "/public/curriculum.svg";
 import { EIKEN1_TOTAL } from "lib/siteInfo";
 
+/**
+ * トップの NEWS の「〜を見る」の飛び先。
+ * WordPress の「飛び先」（top_news_link）が空なら、そのニュースの記事ページ（/news-archive/[id]）にする。
+ * 「experiences」のように先頭の / がない指定は、サイト内のパスとして / を補う。
+ */
+function newsHref(news) {
+    const link = (news.top_news_link || "").trim();
+    if (!link) return `/news-archive/${news.id}`;
+    if (/^(https?:)?\/\//.test(link) || link.startsWith("/") || link.startsWith("#")) return link;
+    return `/${link}`;
+}
+
 export default function Page({
     top,
     courseData,
@@ -70,26 +82,24 @@ export default function Page({
                                         ),
                                     }}
                                 />
-                                {news.top_news_link && (
-                                    <div className={css_index.breakingNews}>
-                                        <Link href={news.top_news_link}>
-                                            <svg
-                                                viewBox="0 0 14 14"
-                                                fill="none"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                            >
-                                                <path
-                                                    d="M5.25813 3.51613L8.742 7L5.25813 10.4839"
-                                                    stroke="white"
-                                                    strokeWidth="1.16129"
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                />
-                                            </svg>
-                                            {news.title + "を見る"}
-                                        </Link>
-                                    </div>
-                                )}
+                                <div className={css_index.breakingNews}>
+                                    <Link href={newsHref(news)}>
+                                        <svg
+                                            viewBox="0 0 14 14"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <path
+                                                d="M5.25813 3.51613L8.742 7L5.25813 10.4839"
+                                                stroke="white"
+                                                strokeWidth="1.16129"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                            />
+                                        </svg>
+                                        {news.title + "を見る"}
+                                    </Link>
+                                </div>
                             </div>
                         </div>
                     ))}
