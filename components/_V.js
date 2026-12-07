@@ -1,3 +1,5 @@
+const { EIKEN1_TOTAL } = require("lib/siteInfo");
+
 module.exports.meta = {
     siteTitle: "英語専門塾 秋谷光子アカデミィ｜横浜,綱島,自由が丘,田園調布",
     baseURL: "https://akitani-academy.jp",
@@ -52,7 +54,7 @@ module.exports.menu = [
             ["大学受験", "/course/college"],
             ["高校生", "/course/senior-high"],
             ["中学生", "/course/junior-high"],
-            ["新中学1年生", "/course/new-first-year-junior-high-school"],
+            ["新中学1年生", "/lp-new-junior-high-school"],
             ["小学生", "/course/elementary"],
             ["英検合格", "/course/eikenn-pass"],
             ["TOEFL", "/course/toefl"],
@@ -83,7 +85,7 @@ module.exports.menu = [
         class: "nav_features spOnly",
         title: "秋谷光子アカデミィの特徴",
         content: [
-            ["英検1級合格累計188人<br/>全ての英語資格で圧倒的な実績", "/#0"],
+            [`英検1級合格累計${EIKEN1_TOTAL}人<br/>全ての英語資格で圧倒的な実績`, "/#0"],
             [
                 "コースと授業形態を組み合わせて<br/>あなたに最適な授業をコーディネート",
                 "/#1",

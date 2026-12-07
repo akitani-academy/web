@@ -1,3 +1,4 @@
+import { wpJson } from "lib/wpJson";
 import { useRouter } from "next/router";
 
 import { loadDefaultJapaneseParser } from "budoux";
@@ -11,6 +12,7 @@ import ContactButton from "components/ContactButton/ContactButton";
 
 import css_experiences from "styles/experiences.module.scss";
 import css_contact from "styles/contact.module.scss";
+import { EIKEN1_TOTAL, YEARS_SINCE_FOUNDING } from "lib/siteInfo";
 export default function Page({ post }) {
     const router = useRouter();
     return (
@@ -26,7 +28,7 @@ export default function Page({ post }) {
             />
             <h2 data-subTitle="秋谷光子アカデミィの">合格体験記</h2>
             <p>
-                秋谷光子アカデミィは英語専門塾として開塾36年、英検1級合格累計188人、東大を始め早慶・上智大など第一志望校に9割以上合格しました。圧倒的な実績に合わせて合格体験記を数多く掲載しております。
+                秋谷光子アカデミィは英語専門塾として開塾{YEARS_SINCE_FOUNDING}年、英検1級合格累計{EIKEN1_TOTAL}人、東大を始め早慶・上智大など第一志望校に9割以上合格しました。圧倒的な実績に合わせて合格体験記を数多く掲載しております。
             </p>
             <LinkList data={[["その他の合格体験記を見る", "/experiences"]]} />
             <article className={css_experiences.article}>
@@ -56,11 +58,11 @@ export async function getStaticPaths() {
 
     const res = await fetch(rest_url);
     const totalpages = await res.headers.get("x-wp-totalpages");
-    var posts = await res.json();
+    var posts = await wpJson(res);
 
     for (let i = 1; i <= totalpages; i++) {
         let resData = await fetch(rest_url + "&page=" + i);
-        let postsData = await resData.json();
+        let postsData = await wpJson(resData);
         posts = posts.concat(postsData);
     }
 
@@ -76,7 +78,7 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
     const post = await fetch(
         "https://yoshikitam.wpx.jp/akitani/wp-json/wp/v2/results/" + params.id,
-    ).then((res) => res.json());
+    ).then(wpJson);
 
     return { props: { post } };
 }
